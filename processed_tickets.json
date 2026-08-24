@@ -1,9 +1,9 @@
 {
     "customer_details": {
-        "name": "Sarah Jenkins",
-        "email": "sarah.j@myemail.com"
+        "name": "Priya Malhotra",
+        "email": "priya.malhotra92@gmail.com"
     },
-    "summary": "Help! My order arrived broken and the ceramic mug is completely smashed into pieces. Please send a replacement right away!",
+    "summary": "The sender received a damaged dinner set and fewer glasses than ordered, despite the tracking page showing 'Delivered - Complete'. They request replacement or assistance with refund and mention a payment details (UPI).",
     "urgency": "High",
-    "order_number": "99812"
+    "order_number": "#QC-78421 / 78421"
 }

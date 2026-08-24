@@ -1,7 +1,7 @@
 import instructor
 from openai import OpenAI
 from pydantic import BaseModel,Field,EmailStr
-from typing import Optional
+from typing import Optional,Literal
 import json
 
 
@@ -15,19 +15,76 @@ class CustomerContact(BaseModel):
 
 class SupportTicket(BaseModel):
     customer_details: CustomerContact
-    summary:str = Field(description="A short,1-sentence summary of the problem")
-    urgency:str = Field(description="Must be either: High, Medium or Low")
-    order_number: Optional[str] = Field(default=None,description="The Order ID is available like #12345")
+    # summary:str = Field(description="A short,1-sentence summary of the problem")
+    summary: str = Field(
+    description=(
+        """Write exactly one concise sentence describing the customer's 
+        main problem and requested resolution. Include important details 
+        such as damaged or missing items when relevant."""
+    )
+)
+    urgency:Literal["High","Medium","Low"] = Field(description="Must be either: High, Medium or Low")
+    # order_number: Optional[str] = Field(default=None,description="The Order ID is available like #12345")
+    order_number: Optional[str] = Field(
+    default=None,
+    description=(
+        """Extract the customer's order number if present. 
+        Order numbers may contain letters, numbers, hyphens, or a # prefix. 
+        For example: #12345, #QC-78421, QC-78421. 
+        If multiple formats of the same order number appear, return the most complete format. 
+        Return null only if no order number is present."""
+    )
+)
 
 
 # the messy unstructured data
+# messy_email=""" 
+# From: Sarah Jenkins (sarah.j@myemail.com)
+# subject: Help! My order #99812 arrived broken!
+
+
+# Hi support team, I opened my delivery box today and the ceramic mug I ordered is completely smashedinto pieces.
+# This was supposed to be a birthday gift for this weekend. Please send a replacement right away!
+# """
+
+
 messy_email=""" 
-From: Sarah Jenkins (sarah.j@myemail.com)
-subject: Help! My order #99812 arrived broken!
 
+From: Priya Malhotra <priya.malhotra92@gmail.com>
+To: support@quickcart.com
+Subject: Re: Order issue / partial delivery / damaged item / PLEASE HELP!!!
 
-Hi support team, I opened my delivery box today and the ceramic mug I ordered is completely smashedinto pieces.
-This was supposed to be a birthday gift for this weekend. Please send a replacement right away!
+Hi Team,
+
+I'm honestly not sure who I should contact about this, so I'm sending this to support.
+
+I placed an order sometime last week, I think it was on Tuesday or Wednesday, using my account under the name Priya Malhotra. The order confirmation says #QC-78421, although another email I received seems to mention 78421 without the QC prefix, so I'm not sure which one you need.
+
+The package finally arrived yesterday evening, but there are multiple problems.
+
+First, the blue ceramic dinner set I ordered arrived with two plates completely cracked and one bowl broken. The outer box was also badly damaged when it arrived. I took some pictures immediately after opening it if those are required.
+
+Second, I ordered a set of six glasses as part of the same order, but I only received four. I checked the packaging twice and there definitely aren't any more inside.
+
+The strange thing is that the tracking page says "Delivered - Complete" even though I'm clearly missing two glasses. The delivery person also mentioned that one of the smaller packages might arrive separately, but it's already been more than 24 hours and there is still nothing.
+
+I originally bought the dinner set because my parents are visiting this Saturday and we are hosting a small dinner. Today is Thursday, so I really need the damaged plates and missing glasses sorted out before Saturday if possible.
+
+I don't necessarily need a refund. If you can send replacement plates and the two missing glasses quickly, that would actually be much better. If replacement isn't possible, then please let me know what my refund options are.
+
+Also, I noticed that my account profile has my old email address listed as priyamalhotra@gmail.com, but the order confirmation was sent to priya.malhotra92@gmail.com. Please use the latter one for this issue.
+
+For reference, my phone number ends in 4821, although I would prefer not to put my full number in an email.
+
+Please don't make me place another order for these items because the prices are higher now than when I originally bought them.
+
+I've already tried the chatbot twice and it kept telling me the order was successfully delivered, which is why I'm contacting a human this time.
+
+Thanks,
+Priya
+
+P.S. The order was paid using UPI, not a credit card. I'm mentioning this in case you need it for the refund process.
+
 """
 
 #section3 THE ENGINE PROCESSING DATA
