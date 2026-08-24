@@ -1,0 +1,9 @@
+{
+    "customer_details": {
+        "name": "Sarah Jenkins",
+        "email": "sarah.j@myemail.com"
+    },
+    "summary": "Help! My order arrived broken and the ceramic mug is completely smashed into pieces. Please send a replacement right away!",
+    "urgency": "High",
+    "order_number": "99812"
+}

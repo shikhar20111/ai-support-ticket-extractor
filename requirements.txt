@@ -1,0 +1,4 @@
+pydantic
+pydantic[email]
+instructor
+openai
